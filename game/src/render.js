@@ -153,7 +153,7 @@ function drawLighting(ctx, world, cam) {
   const p = world.player;
   const pr = world.playerLightRadius();
   if (pr > 0) glow(p.x - cam.x, p.y - cam.y - 6, pr, 'rgba(255,170,70,A)', 0.30 * dark + 0.08);
-  if (world.beaconLit) glow(TUNING.beaconX - cam.x, TUNING.beaconY - cam.y - 60, 280, 'rgba(255,190,90,A)', 0.4);
+  if (world.beaconLit) glow(TUNING.beaconX - cam.x, TUNING.beaconY - cam.y - 60, 340, 'rgba(255,190,90,A)', 0.5);
   ctx.restore();
   // Wolf eyes stay visible through the dark — drawn again on top.
   for (const w of world.wolves) {
@@ -161,8 +161,8 @@ function drawLighting(ctx, world, cam) {
     if (x < -30 || y < -30 || x > VIEW.width + 30 || y > VIEW.height + 30) continue;
     ctx.fillStyle = PALETTE.wolfEye;
     ctx.globalAlpha = 0.55 + dark * 0.45;
-    ctx.beginPath(); ctx.arc(x + 20 * w.dir, y - 6, 2.2, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(x + 25 * w.dir, y - 5, 1.7, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(x + 20 * w.dir, y - 6, 3.0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(x + 25 * w.dir, y - 5, 2.4, 0, Math.PI * 2); ctx.fill();
     ctx.globalAlpha = 1;
   }
 }

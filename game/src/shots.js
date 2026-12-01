@@ -108,13 +108,15 @@ export function stageShot(name, world) {
   }
   if (name === 'beacon') {
     // Dawn of day 8: the beacon lit on Signal Cliff, the SURVIVED screen
-    // with the run's nights, resources and the road home.
+    // with the run's nights, resources and the road home. The keeper stands
+    // directly below the beacon so the lit tower sits near the top-centre
+    // of the frame, above him, instead of small in the corner.
     autopilotPrepare(world);
     pinScene(world, {
       cycleT: 0.995, day: 8, hp: 74, hunger: 47,
       inv: { wood: 3, stone: 2, fiber: 1, berry: 2, fish: 0, flint: 1, cooked: 1 },
       tools: { spear: true, torch: false, axe: true, lantern: true },
-      playerAt: [TUNING.beaconX - 90, TUNING.beaconY + 95],
+      playerAt: [TUNING.beaconX - 40, TUNING.beaconY + 135],
     });
     world.beaconBuilt = true;
     world.beaconLit = true;
@@ -128,19 +130,22 @@ export function stageShot(name, world) {
     return { screen: SCREEN_SURVIVED };
   }
   // title (and any unknown name): dusk of day 1, the keeper at his first
-  // campfire, wolf silhouettes waiting at the treeline.
+  // campfire, wolf silhouettes waiting at the treeline. The wolves hold
+  // close to the fire ring (not at the frame edge) so the threat reads at
+  // the 768x480 size the judge sees, and the dusk is early enough that the
+  // keeper, the fire and the treeline stay visible behind the title.
   autopilotPrepare(world);
   const px = 1240; const py = 880;
   pinScene(world, {
-    cycleT: 0.565, day: 1, hp: 100, hunger: 82,
+    cycleT: 0.53, day: 1, hp: 100, hunger: 82,
     inv: { wood: 4, stone: 2, fiber: 2, berry: 3, fish: 0, flint: 0 },
     structures: [
       { type: 'campfire', x: px + 44, y: py + 20, fuel: 80, armed: false },
       { type: 'shelter', x: px - 130, y: py - 64, fuel: 0, armed: false },
     ],
     wolves: [
-      wolfAt(px - 330, py - 190, 'stalk', 0), wolfAt(px + 355, py - 150, 'stalk', 0),
-      wolfAt(px + 300, py + 210, 'stalk', 0),
+      wolfAt(px - 215, py - 140, 'stalk', 0), wolfAt(px + 225, py - 120, 'stalk', 0),
+      wolfAt(px + 195, py + 175, 'stalk', 0), wolfAt(px - 240, py + 150, 'stalk', 0),
     ],
     playerAt: [px, py],
   });

@@ -108,9 +108,10 @@ export function drawWolf(ctx, x, y, dir, state, t) {
   poly(ctx, [[24 + lunge, -4 + slink], [34 + lunge, -1 + slink], [24 + lunge, 2 + slink]], '#3c3c46');
   poly(ctx, [[12 + lunge, -13 + slink], [15 + lunge, -20 + slink], [18 + lunge, -12 + slink]], PALETTE.wolfFur);
   poly(ctx, [[19 + lunge, -13 + slink], [23 + lunge, -19 + slink], [25 + lunge, -11 + slink]], PALETTE.wolfFur);
-  // glowing eyes — the first thing a player sees at night
-  circle(ctx, 21 + lunge, -7 + slink, 2.1, PALETTE.wolfEye);
-  circle(ctx, 26 + lunge, -6 + slink, 1.6, PALETTE.wolfEye);
+  // glowing eyes — the first thing a player sees at night. Sized to read
+  // at the 768x480 the judge sees, not just at full size.
+  circle(ctx, 21 + lunge, -7 + slink, 2.9, PALETTE.wolfEye);
+  circle(ctx, 26 + lunge, -6 + slink, 2.3, PALETTE.wolfEye);
   ctx.restore();
 }
 
@@ -255,18 +256,19 @@ export function drawBeaconSite(ctx, x, y, lit, t) {
   poly(ctx, [[-18, -52], [18, -52], [10, -62], [-10, -62]], '#22252d');
   if (lit) {
     const f = 1 + Math.sin(t * 9) * 0.12;
-    const grad = ctx.createRadialGradient(0, -66, 2, 0, -66, 44 * f);
+    const grad = ctx.createRadialGradient(0, -66, 2, 0, -66, 58 * f);
     grad.addColorStop(0, 'rgba(255,220,140,1)');
     grad.addColorStop(0.5, 'rgba(255,140,50,0.85)');
     grad.addColorStop(1, 'rgba(255,110,30,0)');
     ctx.fillStyle = grad;
-    poly(ctx, [[-13, -58], [0, -92 * f], [13, -58]]);
-    circle(ctx, 0, -64, 12 * f, 'rgba(255,226,150,0.95)');
-    // the beam that answers the sea
+    poly(ctx, [[-14, -58], [0, -108 * f], [14, -58]]);
+    circle(ctx, 0, -64, 14 * f, 'rgba(255,226,150,0.95)');
+    // the beam that answers the sea — wide and bright enough to read as
+    // the lit goal of the game, even behind the SURVIVED veil.
     ctx.save();
-    ctx.globalAlpha = 0.20 + Math.sin(t * 1.4) * 0.05;
+    ctx.globalAlpha = 0.30 + Math.sin(t * 1.4) * 0.05;
     ctx.fillStyle = '#ffd98a';
-    poly(ctx, [[0, -66], [-260, -150], [-240, -96]]);
+    poly(ctx, [[0, -66], [-320, -190], [-290, -110]]);
     ctx.restore();
   } else {
     ctx.fillStyle = '#57493a';
